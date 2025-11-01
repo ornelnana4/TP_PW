@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice 1 - JavaScript en ligne</title>
+</head>
+<body>
+    <h1>Exercice 1 : L'affichage en JavaScript</h1>
+    <script>
+        document.write("Voici ma premiere ligne de texte");
+    </script>
+    <h2>2-Ensemble de paragraphes</h2>
+    <script>
+        document.write("<p>Premier paragraphe</p>");
+        document.write("<p>Deuxieme paragraphe</p>");
+    </script>
+    <h2>3-Texte en gras</h2>
+    <script>
+        document.write("<b>Texte en gras</b>");
+    </script>
+    <h2>un tableau</h2>
+    <script>
+        document.write("<table border='2' cellspacing='0'");
+        document.write("<tr>"); 
+        document.write("<td>Premiere case</td> <td>Seconde case</td> <td>troisieme case</td>");
+        document.write("</tr>");  
+        document.write("<tr>"); 
+        document.write("<td>Et voici </td> <td>une seconde</td> <td>ligne</td>");
+        document.write("</tr>");      
+    </script>
+    <script>
+      document.write("<span style='font-weight:bold; color:red;'>Ceci est un texte en rouge</span>");
+    </script>
+    <h1>Exercice 2 - utilisation des variables</h1>
+    <script>
+        let nombre = 12;
+        let texte = "hello world";
+        let prenom = "Nana";
+        let age = 23;
+
+        document.write("<p>Le nombre est : " + nombre + "</p>");
+        document.write("<p>Le texte est : " + texte + "</p>");
+        document.write("<p>Bonjour, je m'appelle " + prenom + " et j'ai " + age + " ans.</p>"); 
+
+        document.write("<h2>Tableau de variables</h2>");
+        document.write("<table border='2' cellspacing='0'>");
+        document.write("<tr><td>" + nombre + "</td><td>" + texte + "</td></tr>");
+        document.write("<tr><td>" + prenom + "</td><td>" + age + "</td></tr>");
+        document.write("</table>");
+    </script>
+
+     <h1>Exercice 3 : Les fonctions</h1>
+    <script>
+        // --- 1. Fonction qui contient le code de l'exercice précédent ---
+        function exercice2() {
+            let nombre = 12;
+            let texte = "Hello world";
+            let prenom = "Nana";
+            let age = 23;
+
+            document.write("<h2>Contenu de l'exercice 2</h2>");
+            document.write("<p>Le nombre est : " + nombre + "</p>");
+            document.write("<p>Le texte est : " + texte + "</p>");
+            document.write("<p>Bonjour, je m'appelle " + prenom + " et j'ai " + age + " ans.</p>"); 
+
+            document.write("<h3>Tableau de variables</h3>");
+            document.write("<table border='2' cellspacing='0'>");
+            document.write("<tr><td>" + nombre + "</td><td>" + texte + "</td></tr>");
+            document.write("<tr><td>" + prenom + "</td><td>" + age + "</td></tr>");
+            document.write("</table>");
+        }
+
+        function afficherTexte(chaine) {
+            document.write("<p><b>Texte reçu :</b> " + chaine + "</p>");
+        }
+
+        function afficherTableau(val1, val2, val3, val4) {
+            document.write("<h3>Tableau de 4 valeurs</h3>");
+            document.write("<table border='2' cellspacing='0'>");
+            document.write("<tr><td>" + val1 + "</td><td>" + val2 + "</td></tr>");
+            document.write("<tr><td>" + val3 + "</td><td>" + val4 + "</td></tr>");
+            document.write("</table>");
+        }
+
+        exercice2(); 
+        afficherTexte("Ceci est un texte transmis à une fonction !");
+        afficherTableau("Variable 1", "Variable 2", "Variable 3", "Variable 4");
+    </script>
+
+    <h1>Exercice 4 : Utilisation de la boîte alert</h1>
+    <button onclick="alerteBouton()">Cliquez ici</button>
+    <br><br>
+    <a href="#" onmouseover="alerteSurvol('Vous survolez le lien !')">Passez la souris ici</a>
+    <br><br>
+    <img src="https://via.placeholder.com/150" alt="Image" onmouseover="alerteSurvol('Vous survolez l\'image !')">
+    <script>
+        function alerteBouton() {
+            alert("Bonjour ! Vous avez cliqué sur le bouton.");
+        }
+        function alerteSurvol(message) {
+            alert(message);
+        }
+    </script>
+     <h1>Exercice 5 : Structures du langage</h1>
+     <h2>1. Structure conditionnelle if</h2>
+    <script>
+        function testIf() {
+            let valeur = 8; 
+            if (valeur < 10) {
+                document.write("<p>Inférieur à 10</p>");
+            } else {
+                document.write("<p>Supérieur ou égal à 10</p>");
+            }
+        }
+        testIf(); 
+    </script>
+
+    <h2>2. Boucle for simple</h2>
+    <script>
+        function afficher1a10() {
+            document.write("<p>Nombres de 1 à 10 : ");
+            for (let i = 1; i <= 10; i++) {
+                document.write(i + " ");
+            }
+            document.write("</p>");
+        }
+        afficher1a10(); 
+    </script>
+
+    <h2>3. Tableau 10x10 avec boucles imbriquées</h2>
+    <script>
+        function tableau10x10() {
+            document.write("<table border='1' cellspacing='0'>");
+            for (let ligne = 1; ligne <= 10; ligne++) {
+                document.write("<tr>");
+                for (let col = 1; col <= 10; col++) {
+                    document.write("<td>L" + ligne + "C" + col + "</td>");
+                }
+                document.write("</tr>");
+            }
+            document.write("</table>");
+        }
+        tableau10x10(); 
+    </script>
+     <h1>Exercice 6 : Formulaires</h1>
+
+  <h2>1. Copie dans le même formulaire</h2>
+  <form name="form1">
+    <label>Champ 1 :</label>
+    <input type="text" id="champ1">
+    <br><br>
+    <label>Champ 2 :</label>
+    <input type="text" id="champ2">
+    <br><br>
+    <button type="button" onclick="copierChamps()">Copier</button>
+  </form>
+
+  <script>
+    function copierChamps() {
+      // Récupère la valeur du premier champ
+      let texte = document.getElementById("champ1").value;
+      // Copie dans le second champ
+      document.getElementById("champ2").value = texte;
+    }
+  </script>
+    <h2>2. Liste déroulante (pays → capitale)</h2>
+  <form name="form2">
+    <label for="pays">Choisissez un pays :</label>
+    <select id="pays" onchange="afficherCapitale()">
+      <option value="">-- Sélectionnez --</option>
+      <option value="France">France</option>
+      <option value="Cameroun">Cameroun</option>
+      <option value="Allemagne">Allemagne</option>
+      <option value="Japon">Japon</option>
+    </select>
+    <br><br>
+    <label>Capitale :</label>
+    <input type="text" id="capitale" readonly>
+  </form>
+
+  <script>
+    function afficherCapitale() {
+      let pays = document.getElementById("pays").value;
+      let capitale = "";
+
+      if (pays === "France") capitale = "Paris";
+      else if (pays === "Cameroun") capitale = "Yaoundé";
+      else if (pays === "Allemagne") capitale = "Berlin";
+      else if (pays === "Japon") capitale = "Tokyo";
+
+      document.getElementById("capitale").value = capitale;
+    }
+  </script>
+    <h2>3. Copie vers un autre formulaire</h2>
+
+  <form name="sourceForm">
+    <label>Formulaire 1 :</label>
+    <input type="text" id="sourceTexte">
+    <button type="button" onclick="copierVersAutreForm()">Copier vers Formulaire 2</button>
+  </form>
+
+  <br>
+
+  <form name="destinationForm">
+    <label>Formulaire 2 :</label>
+    <input type="text" id="destinationTexte">
+  </form>
+
+  <script>
+    function copierVersAutreForm() {
+      let valeur = document.getElementById("sourceTexte").value;
+      document.getElementById("destinationTexte").value = valeur;
+    }
+  </script>
+  <h2>Exercice 7 : Fermer une fenêtre</h2>
+  <p>Passe la souris sur le lien ci-dessous pour fermer cette fenêtre :</p>
+  <a href="#" onmouseover="fermerFenetre()">Fermer la fenêtre</a>
+  <script>
+    function fermerFenetre() {
+      alert("La fenêtre va se fermer !");
+      window.close(); 
+    }
+  </script>
+
+</body>
+</html>
